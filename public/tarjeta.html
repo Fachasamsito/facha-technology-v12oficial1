@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tarjeta de Lealtad — Facha Technology</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0b1020;color:#fff;font-family:Arial,Helvetica,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px}
+.wrap{width:min(430px,100%)}
+.card{position:relative;overflow:hidden;border-radius:24px;padding:28px 26px 24px;background:linear-gradient(135deg,#0b6aa8 0%,#173f91 48%,#4b1d95 100%);box-shadow:0 20px 55px rgba(0,0,0,.35);min-height:285px}
+.brand{font-weight:800;font-size:16px;letter-spacing:.4px}.brand small{display:block;font-size:9px;letter-spacing:2px;opacity:.8;margin-top:3px}
+.name{font-size:25px;font-weight:800;margin-top:55px;padding-right:95px;text-transform:uppercase;word-break:break-word}
+.number{font-size:13px;letter-spacing:2px;opacity:.9;margin-top:8px;padding-right:95px}
+.progress{display:flex;gap:8px;margin-top:24px;padding-right:95px}.dot{width:31px;height:10px;border-radius:20px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.2)}.dot.done{background:#fff}
+.status{margin-top:17px;font-size:13px;font-weight:700}
+.qr{position:absolute;right:20px;top:20px;background:#fff;padding:7px;border-radius:10px;width:82px;height:82px;display:grid;place-items:center}
+.qr img{width:68px;height:68px}
+.note{text-align:center;color:#aeb7ca;font-size:12px;line-height:1.5;margin:18px 8px 0}
+.loading{text-align:center;color:#cbd5e1}.error{text-align:center;color:#fecaca;background:#35151a;border-radius:12px;padding:16px}
+</style>
+
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Facha">
+<style>
+html{-webkit-text-size-adjust:100%}
+body{padding:max(18px,env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));}
+.card{width:100%;min-height:300px}
+@media(max-width:430px){
+ .card{padding:24px 20px;min-height:290px;border-radius:22px}
+ .name{font-size:22px;margin-top:52px;padding-right:92px}
+ .number{font-size:12px;padding-right:92px}
+ .progress{padding-right:92px;gap:6px}
+ .dot{height:9px}
+ .qr{right:16px;top:16px;width:78px;height:78px}
+}
+</style>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" href="/icon-192.png">
+</head>
+<body>
+<div class="wrap" id="app"><div class="loading">Cargando tarjeta…</div></div>
+<script>
+const API="/.netlify/functions/loyalty";
+function esc(s){return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+function qrUrl(data){return "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURIComponent(data)}
+async function load(){
+  const id=new URLSearchParams(location.search).get("tarjeta");
+  const app=document.getElementById("app");
+  if(!id){app.innerHTML='<div class="error">No se encontró el identificador de la tarjeta.</div>';return}
+  try{
+    const r=await fetch(API+"?id="+encodeURIComponent(id),{headers:{"Accept":"application/json"}});
+    const d=await r.json();
+    if(!r.ok||!d.client)throw new Error(d.error||"Tarjeta no encontrada");
+    const c=d.client,v=Number(c.visitas||0);
+    const dots=[1,2,3,4,5,6].map(i=>`<span class="dot ${i<=v?"done":""}"></span>`).join("");
+    const qrData=JSON.stringify({tipo:"facha-lealtad",id:c.id,tarjeta:c.tarjeta});
+    app.innerHTML=`<div class="card">
+      <div class="brand">Facha Samsito<small>FACHA TECHNOLOGY</small></div>
+      <div class="qr"><img src="${qrUrl(qrData)}" alt="QR de tarjeta"></div>
+      <div class="name">${esc(c.nombre)}</div>
+      <div class="number">${esc(c.tarjeta)}</div>
+      <div class="progress">${dots}</div>
+      <div class="status">${v>=6?"🎉 ¡REPARACIÓN GRATIS DISPONIBLE!":`${v} de 6 visitas · Faltan ${6-v}`}</div>
+    </div>
+    <div class="note">Esta es tu tarjeta de lealtad de Facha Technology.<br>Presenta esta tarjeta al visitar el negocio.</div>`;
+  }catch(e){app.innerHTML='<div class="error">No se pudo cargar esta tarjeta.</div>'}
+}
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,897 @@
+/* FACHA TECHNOLOGY — ULTRA REBUILD v7 / visual system */
+@media screen {
+  :root {
+    --ftx-bg: #050812;
+    --ftx-bg-2: #090f1d;
+    --ftx-panel: rgba(12, 20, 36, .86);
+    --ftx-panel-2: rgba(16, 26, 45, .92);
+    --ftx-line: rgba(91, 198, 255, .18);
+    --ftx-line-strong: rgba(72, 220, 255, .4);
+    --ftx-cyan: #5de8ff;
+    --ftx-blue: #4b8dff;
+    --ftx-violet: #a17aff;
+    --ftx-green: #61f5c5;
+    --ftx-text: #f2f7ff;
+    --ftx-muted: #91a3bd;
+    --ftx-deep-shadow: 0 26px 80px rgba(0,0,0,.34);
+  }
+
+  html, body {
+    width: 100% !important;
+    min-width: 320px !important;
+    min-height: 100% !important;
+    background: var(--ftx-bg) !important;
+    color: var(--ftx-text) !important;
+    color-scheme: dark;
+    font-family: Inter, Geist, "Segoe UI", system-ui, sans-serif !important;
+  }
+  body.ftx-ultra {
+    overflow: hidden !important;
+    background:
+      radial-gradient(ellipse 58% 48% at 80% 0%, rgba(38, 106, 209, .18), transparent 72%),
+      radial-gradient(ellipse 42% 48% at 0% 100%, rgba(127, 64, 224, .13), transparent 70%),
+      linear-gradient(145deg, #050812 0%, #091323 50%, #060914 100%) !important;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.ftx-ultra::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .22;
+    background-image:
+      linear-gradient(rgba(88, 171, 226, .075) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(88, 171, 226, .075) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(110deg, #000 0%, rgba(0,0,0,.5) 50%, transparent 100%);
+  }
+  body.ftx-ultra::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .13;
+    background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(132, 206, 255, .08) 4px, transparent 5px);
+  }
+  body.ftx-ultra .background { display: none !important; }
+
+  /* New application frame */
+  body.ftx-ultra .app-container.ftx-shell {
+    position: relative !important;
+    z-index: 1 !important;
+    display: grid !important;
+    grid-template-columns: 292px minmax(0, 1fr) !important;
+    grid-template-rows: minmax(0, 1fr) !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    background: transparent !important;
+  }
+
+  /* Command rail */
+  body.ftx-ultra .app-container > aside.sidebar.ftx-rail {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    width: 292px !important;
+    min-width: 292px !important;
+    max-width: 292px !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 23px 17px 16px !important;
+    overflow: hidden !important;
+    color: var(--ftx-text) !important;
+    background:
+      radial-gradient(ellipse 150px 220px at 10% 4%, rgba(37, 163, 237, .13), transparent 80%),
+      linear-gradient(180deg, rgba(10, 18, 33, .98), rgba(6, 11, 22, .99)) !important;
+    border: 0 !important;
+    border-right: 1px solid rgba(96, 178, 233, .2) !important;
+    border-radius: 0 !important;
+    box-shadow: 18px 0 55px rgba(0,0,0,.26), inset -1px 0 0 rgba(255,255,255,.018) !important;
+    backdrop-filter: blur(22px) !important;
+    z-index: 15 !important;
+  }
+  body.ftx-ultra .ftx-brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-height: 62px;
+    margin: 0 2px 20px;
+  }
+  body.ftx-ultra .ftx-brand-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 1px solid rgba(103, 220, 255, .42);
+    background: linear-gradient(145deg, rgba(35, 177, 220, .2), rgba(94, 86, 195, .2));
+    box-shadow: 0 0 26px rgba(49, 188, 255, .15), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  body.ftx-ultra .ftx-brand-mark::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, transparent 25%, rgba(255,255,255,.18), transparent 65%);
+    pointer-events: none;
+  }
+  body.ftx-ultra .ftx-brand-mark img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 14px !important;
+  }
+  body.ftx-ultra .ftx-brand-copy { min-width: 0; }
+  body.ftx-ultra .ftx-brand-name {
+    display: block;
+    margin: 0 !important;
+    color: #f3f8ff !important;
+    font-size: 18px !important;
+    line-height: 1.12 !important;
+    font-weight: 800 !important;
+    letter-spacing: -.04em !important;
+    text-align: left !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  body.ftx-ultra .ftx-brand-caption {
+    display: block;
+    margin-top: 6px;
+    color: #68d9f5;
+    font: 800 8px/1.2 Inter, sans-serif;
+    letter-spacing: .22em;
+  }
+  body.ftx-ultra .ftx-sidebar-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 54px;
+    margin: 0 0 20px;
+    padding: 10px 11px;
+    border: 1px solid rgba(93, 205, 245, .17);
+    border-radius: 13px;
+    background: linear-gradient(115deg, rgba(23, 76, 104, .2), rgba(35, 35, 77, .18));
+  }
+  body.ftx-ultra .ftx-sidebar-status b,
+  body.ftx-ultra .ftx-sidebar-status small { display: block; }
+  body.ftx-ultra .ftx-sidebar-status b { color: #dffaff; font-size: 9px; letter-spacing: .14em; }
+  body.ftx-ultra .ftx-sidebar-status small { margin-top: 4px; color: #758ba7; font-size: 10px; }
+  body.ftx-ultra .ftx-status-code { margin-left: auto; color: #62809d; font: 800 8px/1.2 ui-monospace, monospace; white-space: nowrap; }
+  body.ftx-ultra .ftx-led {
+    display: inline-block;
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ftx-green);
+    box-shadow: 0 0 7px var(--ftx-green), 0 0 16px rgba(97,245,197,.44);
+  }
+  body.ftx-ultra .ftx-nav-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 41px;
+    margin: 0 0 19px;
+    padding: 0 11px;
+    border: 1px solid rgba(101, 157, 203, .18);
+    border-radius: 11px;
+    background: rgba(3, 10, 21, .64);
+    color: #6e8cae;
+  }
+  body.ftx-ultra .ftx-nav-search > i { font-size: 12px; color: #5dd7ed; }
+  body.ftx-ultra .ftx-nav-search input {
+    min-width: 0 !important;
+    height: 100% !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #e7f3ff !important;
+    font-size: 11px !important;
+  }
+  body.ftx-ultra .ftx-nav-search input::placeholder { color: #607690 !important; }
+  body.ftx-ultra .ftx-nav-search kbd {
+    flex: 0 0 auto;
+    padding: 2px 5px;
+    border: 1px solid rgba(126, 174, 211, .2);
+    border-radius: 5px;
+    color: #7189a6;
+    font: 9px ui-monospace, monospace;
+  }
+  body.ftx-ultra .ftx-nav-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 5px 8px;
+    color: #536c89;
+    font: 800 8px/1.2 Inter, sans-serif;
+    letter-spacing: .22em;
+  }
+  body.ftx-ultra .ftx-nav-heading-line { height: 1px; flex: 1; background: linear-gradient(90deg, rgba(83, 153, 196, .3), transparent); }
+  body.ftx-ultra .ftx-rail ul {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 3px 12px !important;
+    list-style: none !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(79, 174, 218, .28) transparent;
+  }
+  body.ftx-ultra .ftx-rail li.ftx-nav-section {
+    display: flex !important;
+    align-items: center !important;
+    height: 22px !important;
+    min-height: 22px !important;
+    margin: 12px 8px 3px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #526a84 !important;
+    font: 800 8px/1 Inter, sans-serif !important;
+    letter-spacing: .19em !important;
+    cursor: default !important;
+  }
+  body.ftx-ultra .ftx-rail li.ftx-nav-item {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: 36px minmax(0,1fr) 15px !important;
+    align-items: center !important;
+    gap: 10px !important;
+    min-height: 43px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 5px 10px !important;
+    overflow: hidden !important;
+    border: 1px solid transparent !important;
+    border-radius: 11px !important;
+    background: transparent !important;
+    color: #91a4bd !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+    cursor: pointer !important;
+    transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease !important;
+  }
+  body.ftx-ultra .ftx-rail li.ftx-nav-item > i {
+    display: grid !important;
+    place-items: center !important;
+    width: 34px !important;
+    height: 34px !important;
+    margin: 0 !important;
+    border: 1px solid rgba(126, 169, 210, .13) !important;
+    border-radius: 9px !important;
+    background: rgba(66, 102, 145, .12) !important;
+    color: #8ba9ca !important;
+    font-size: 14px !important;
+    text-align: center !important;
+  }
+  body.ftx-ultra .ftx-nav-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.ftx-ultra .ftx-nav-arrow { opacity: 0; color: var(--ftx-cyan); font-size: 9px; transition: opacity .2s ease; }
+  body.ftx-ultra .ftx-rail li.ftx-nav-item:hover {
+    border-color: rgba(87, 202, 241, .19) !important;
+    background: rgba(29, 91, 127, .18) !important;
+    color: #f1fbff !important;
+    transform: translateX(3px) !important;
+  }
+  body.ftx-ultra .ftx-rail li.ftx-nav-item:hover .ftx-nav-arrow { opacity: 1; }
+  body.ftx-ultra .ftx-rail li.ftx-nav-item.activo {
+    border-color: rgba(80, 217, 255, .32) !important;
+    background: linear-gradient(100deg, rgba(21, 152, 193, .2), rgba(83, 83, 180, .12)) !important;
+    color: #effcff !important;
+    box-shadow: inset 3px 0 0 #55e5ff, 0 5px 18px rgba(0,0,0,.12) !important;
+    transform: none !important;
+  }
+  body.ftx-ultra .ftx-rail li.ftx-nav-item.activo > i {
+    border-color: rgba(79, 226, 255, .34) !important;
+    background: linear-gradient(145deg, rgba(26, 174, 211, .25), rgba(69, 91, 182, .27)) !important;
+    color: #63eaff !important;
+    box-shadow: 0 0 17px rgba(44, 201, 244, .11) !important;
+  }
+  body.ftx-ultra .ftx-rail li[hidden] { display: none !important; }
+  body.ftx-ultra .ftx-side-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 57px;
+    margin-top: auto;
+    padding: 10px 9px 0;
+    border-top: 1px solid rgba(109, 158, 204, .13);
+  }
+  body.ftx-ultra .ftx-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(109, 205, 242, .35);
+    border-radius: 11px;
+    background: linear-gradient(145deg, rgba(43, 166, 205, .28), rgba(118, 85, 204, .28));
+    color: #e9fbff;
+    font-size: 10px;
+    font-weight: 900;
+  }
+  body.ftx-ultra .ftx-user-copy { min-width: 0; flex: 1; }
+  body.ftx-ultra .ftx-user-copy b,
+  body.ftx-ultra .ftx-user-copy small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.ftx-ultra .ftx-user-copy b { color: #dcecff; font-size: 10px; }
+  body.ftx-ultra .ftx-user-copy small { margin-top: 4px; color: #6d829e; font-size: 9px; }
+  body.ftx-ultra .ftx-user-presence { width: 7px; height: 7px; border-radius: 50%; background: var(--ftx-green); box-shadow: 0 0 10px rgba(97,245,197,.7); }
+
+  /* Workspace / top bar */
+  body.ftx-ultra main.contenido.ftx-workspace {
+    position: relative !important;
+    display: block !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    padding: 28px clamp(22px, 3.2vw, 52px) 34px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background:
+      radial-gradient(ellipse 60% 34% at 88% -3%, rgba(33, 138, 211, .11), transparent 75%),
+      transparent !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(81, 178, 223, .22) transparent;
+  }
+  body.ftx-ultra .ftx-topbar {
+    position: relative;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 20px !important;
+    min-height: 93px !important;
+    margin: 0 0 27px !important;
+    padding: 0 0 22px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(111, 164, 209, .16) !important;
+    background: transparent !important;
+  }
+  body.ftx-ultra .ftx-topbar::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 126px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--ftx-cyan), rgba(92, 143, 255, .1));
+    box-shadow: 0 0 13px rgba(76, 221, 255, .4);
+  }
+  body.ftx-ultra .ftx-title-stack { min-width: 0; }
+  body.ftx-ultra .ftx-page-eyebrow {
+    margin-bottom: 7px;
+    color: #68cbe4;
+    font: 800 8px/1.2 Inter, sans-serif;
+    letter-spacing: .2em;
+  }
+  body.ftx-ultra .ftx-topbar h1 {
+    margin: 0 !important;
+    color: #f4f7ff !important;
+    font-size: clamp(23px, 2vw, 31px) !important;
+    font-weight: 780 !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.045em !important;
+  }
+  body.ftx-ultra .ftx-page-subtitle {
+    margin: 7px 0 0 !important;
+    color: #7f93ad !important;
+    font-size: 11px !important;
+    line-height: 1.45 !important;
+  }
+  body.ftx-ultra .ftx-topbar-tools { display: flex; align-items: center; justify-content: flex-end; gap: 13px; flex: 0 0 auto; }
+  body.ftx-ultra .ftx-clock-block { min-width: 92px; padding-right: 13px; border-right: 1px solid rgba(105, 154, 198, .16); text-align: right; }
+  body.ftx-ultra .ftx-clock-label { display: block; color: #607995; font: 800 7px/1.2 ui-monospace, monospace; letter-spacing: .2em; }
+  body.ftx-ultra .ftx-clock-block strong { display: block; margin-top: 3px; color: #eaf6ff; font: 700 19px/1.1 ui-monospace, monospace; letter-spacing: -.06em; }
+  body.ftx-ultra .ftx-clock-block small { display: block; margin-top: 3px; color: #7085a0; font-size: 8px; }
+  body.ftx-ultra .ftx-online-status { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border: 1px solid rgba(92, 222, 194, .18); border-radius: 10px; background: rgba(20, 98, 85, .1); }
+  body.ftx-ultra .ftx-online-status b,
+  body.ftx-ultra .ftx-online-status small { display: block; }
+  body.ftx-ultra .ftx-online-status b { color: #a4f7d8; font-size: 8px; letter-spacing: .12em; }
+  body.ftx-ultra .ftx-online-status small { margin-top: 3px; color: #688d8c; font-size: 8px; }
+  body.ftx-ultra .ftx-top-action {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    min-height: 39px !important;
+    padding: 0 13px !important;
+    border: 1px solid rgba(79, 214, 250, .34) !important;
+    border-radius: 10px !important;
+    background: linear-gradient(110deg, rgba(21, 150, 192, .22), rgba(72, 92, 186, .19)) !important;
+    color: #c8f6ff !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    white-space: nowrap;
+  }
+  body.ftx-ultra .ftx-top-action i { color: var(--ftx-cyan); }
+  body.ftx-ultra .ftx-top-action:hover { border-color: rgba(89, 224, 255, .7) !important; box-shadow: 0 0 22px rgba(46, 194, 242, .14) !important; }
+  body.ftx-ultra .ftx-topbar .folio-badge {
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    border: 1px solid rgba(83, 218, 255, .32) !important;
+    border-radius: 9px !important;
+    background: rgba(18, 113, 152, .18) !important;
+    color: #bcefff !important;
+    font-size: 11px !important;
+    box-shadow: none !important;
+  }
+
+  /* New home / command center */
+  body.ftx-ultra #ftx-home { display: block; animation: ftxEnter .38s ease both; }
+  body.ftx-ultra #ftx-home[hidden] { display: none !important; }
+  @keyframes ftxEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  body.ftx-ultra .ftx-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+    min-height: 322px;
+    margin-bottom: 34px;
+    overflow: hidden;
+    border: 1px solid rgba(92, 191, 237, .25);
+    border-radius: 23px;
+    background:
+      radial-gradient(ellipse 400px 280px at 86% 45%, rgba(38, 158, 219, .16), transparent 72%),
+      radial-gradient(ellipse 300px 230px at 63% 100%, rgba(119, 82, 211, .12), transparent 76%),
+      linear-gradient(115deg, rgba(12, 27, 48, .98), rgba(9, 18, 35, .96) 56%, rgba(10, 20, 42, .98));
+    box-shadow: var(--ftx-deep-shadow), inset 0 1px 0 rgba(255,255,255,.055);
+  }
+  body.ftx-ultra .ftx-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .22;
+    background-image: linear-gradient(rgba(90, 189, 236, .13) 1px, transparent 1px), linear-gradient(90deg, rgba(90, 189, 236, .13) 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: linear-gradient(110deg, transparent 0%, #000 70%);
+  }
+  body.ftx-ultra .ftx-hero::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 44%;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(48, 143, 218, .06));
+    clip-path: polygon(25% 0,100% 0,100% 100%,0 100%);
+  }
+  body.ftx-ultra .ftx-hero-copy { position: relative; z-index: 2; align-self: center; padding: 34px 0 31px 37px; }
+  body.ftx-ultra .ftx-hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 23px;
+    padding: 7px 10px;
+    border: 1px solid rgba(84, 211, 239, .25);
+    border-radius: 99px;
+    background: rgba(28, 123, 155, .13);
+    color: #a4eaf5;
+    font: 800 8px/1 ui-monospace, monospace;
+    letter-spacing: .12em;
+  }
+  body.ftx-ultra .ftx-chip-divider { color: #557b9a; }
+  body.ftx-ultra .ftx-hero-overline { color: #7c9ab8; font: 800 8px/1.3 Inter, sans-serif; letter-spacing: .19em; }
+  body.ftx-ultra .ftx-hero h2 {
+    margin: 10px 0 12px !important;
+    color: #f5f9ff !important;
+    font-size: clamp(35px, 4.5vw, 56px) !important;
+    line-height: .98 !important;
+    letter-spacing: -.065em !important;
+    font-weight: 850 !important;
+  }
+  body.ftx-ultra .ftx-hero h2 span {
+    color: transparent;
+    background: linear-gradient(95deg, #61eaff 0%, #6aa5ff 52%, #b38bff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(87, 191, 255, .13));
+  }
+  body.ftx-ultra .ftx-hero-copy > p { max-width: 480px; margin: 0; color: #91a5bd; font-size: 12px; line-height: 1.7; }
+  body.ftx-ultra .ftx-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  body.ftx-ultra .ftx-hero-actions button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    min-height: 41px !important;
+    padding: 0 15px !important;
+    border-radius: 10px !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+  }
+  body.ftx-ultra .ftx-primary-action {
+    border: 1px solid rgba(91, 237, 255, .52) !important;
+    background: linear-gradient(100deg, #5de8ff, #6b9cff 68%, #997bff) !important;
+    color: #061322 !important;
+    box-shadow: 0 8px 26px rgba(62, 184, 244, .18) !important;
+  }
+  body.ftx-ultra .ftx-primary-action:hover { filter: brightness(1.08); transform: translateY(-2px); }
+  body.ftx-ultra .ftx-secondary-action {
+    border: 1px solid rgba(127, 163, 203, .25) !important;
+    background: rgba(7, 18, 34, .54) !important;
+    color: #dcecff !important;
+  }
+  body.ftx-ultra .ftx-secondary-action:hover { border-color: rgba(104, 203, 238, .55) !important; }
+  body.ftx-ultra .ftx-hero-footline { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 25px; color: #607a98; font: 800 7px/1.2 ui-monospace, monospace; letter-spacing: .14em; }
+  body.ftx-ultra .ftx-hero-footline span + span { padding-left: 15px; border-left: 1px solid rgba(113, 158, 199, .23); }
+
+  /* Holographic core visual */
+  body.ftx-ultra .ftx-hero-art { position: relative; z-index: 1; min-height: 300px; overflow: hidden; }
+  body.ftx-ultra .ftx-orbit { position: absolute; left: 51%; top: 48%; border: 1px solid rgba(101, 213, 255, .24); border-radius: 50%; transform: translate(-50%,-50%) rotate(-28deg); box-shadow: 0 0 20px rgba(51, 161, 224, .07), inset 0 0 20px rgba(54, 135, 220, .035); }
+  body.ftx-ultra .ftx-orbit-a { width: 275px; height: 155px; }
+  body.ftx-ultra .ftx-orbit-b { width: 218px; height: 218px; border-color: rgba(147, 111, 255, .29); transform: translate(-50%,-50%) rotate(54deg); }
+  body.ftx-ultra .ftx-orbit-c { width: 320px; height: 320px; border-style: dashed; border-color: rgba(91, 213, 255, .14); }
+  body.ftx-ultra .ftx-orbit-core {
+    position: absolute;
+    left: 51%; top: 48%; display: grid; place-items: center;
+    width: 132px; height: 132px; transform: translate(-50%,-50%);
+    border: 1px solid rgba(99, 225, 255, .45); border-radius: 32px;
+    background: radial-gradient(circle at 35% 25%, rgba(54, 205, 255, .23), transparent 62%), linear-gradient(145deg, rgba(13, 54, 81, .9), rgba(34, 31, 84, .88));
+    box-shadow: 0 0 44px rgba(54, 189, 255, .18), inset 0 0 32px rgba(91, 182, 255, .09), 0 18px 60px rgba(0,0,0,.25);
+  }
+  body.ftx-ultra .ftx-core-inner { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  body.ftx-ultra .ftx-core-inner i { color: #79edff; font-size: 29px; filter: drop-shadow(0 0 10px rgba(86, 224, 255, .5)); }
+  body.ftx-ultra .ftx-core-inner b { color: #f4fcff; font: 900 17px/1 ui-monospace, monospace; letter-spacing: .18em; }
+  body.ftx-ultra .ftx-core-inner small { color: #84a9c7; font: 700 7px/1 ui-monospace, monospace; letter-spacing: .16em; }
+  body.ftx-ultra .ftx-orbit-node { position: absolute; display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid rgba(108, 220, 255, .37); border-radius: 10px; background: rgba(9, 37, 60, .92); color: #7beaff; box-shadow: 0 0 22px rgba(74, 198, 255, .18); }
+  body.ftx-ultra .ftx-orbit-node i { font-size: 12px; }
+  body.ftx-ultra .ftx-node-a { top: 15%; left: 52%; }
+  body.ftx-ultra .ftx-node-b { right: 9%; top: 52%; color: #b39aff; border-color: rgba(169, 129, 255, .35); }
+  body.ftx-ultra .ftx-node-c { bottom: 13%; left: 27%; color: #74f2cd; border-color: rgba(116, 242, 205, .35); }
+  body.ftx-ultra .ftx-art-caption { position: absolute; right: 23px; bottom: 17px; display: flex; align-items: center; gap: 7px; color: #6888a6; font: 800 7px/1 ui-monospace, monospace; letter-spacing: .16em; }
+  body.ftx-ultra .ftx-art-caption b { color: #b9e9f7; }
+
+  /* Dashboard sections */
+  body.ftx-ultra .ftx-home-section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 0 1px 15px; }
+  body.ftx-ultra .ftx-section-kicker { display: block; margin-bottom: 7px; color: #62c8e1; font: 800 8px/1.2 Inter, sans-serif; letter-spacing: .2em; }
+  body.ftx-ultra .ftx-home-section-head h2 { margin: 0 !important; color: #edf5ff !important; font-size: 20px !important; font-weight: 750 !important; letter-spacing: -.035em !important; }
+  body.ftx-ultra .ftx-home-section-head p { margin: 5px 0 0 !important; color: #7589a3 !important; font-size: 10px !important; }
+  body.ftx-ultra .ftx-section-index { display: flex; align-items: center; gap: 8px; color: #657e9c; font: 800 9px ui-monospace, monospace; }
+  body.ftx-ultra .ftx-section-index i { width: 31px; height: 1px; background: linear-gradient(90deg, #4ccfe8, #796bde); }
+  body.ftx-ultra .ftx-launch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+  body.ftx-ultra .ftx-launch-card {
+    position: relative;
+    display: grid !important;
+    grid-template-columns: 44px minmax(0,1fr) 18px !important;
+    grid-template-rows: auto 1fr !important;
+    align-items: center !important;
+    gap: 8px 11px !important;
+    min-width: 0;
+    min-height: 100px !important;
+    padding: 15px !important;
+    overflow: hidden !important;
+    text-align: left !important;
+    border: 1px solid rgba(101, 164, 211, .17) !important;
+    border-radius: 14px !important;
+    background: linear-gradient(145deg, rgba(15, 30, 51, .85), rgba(10, 19, 35, .85)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.03), 0 10px 24px rgba(0,0,0,.12) !important;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease !important;
+  }
+  body.ftx-ultra .ftx-launch-card::after { content: ""; position: absolute; right: -32px; top: -37px; width: 94px; height: 94px; border: 1px solid rgba(76, 197, 246, .08); border-radius: 50%; box-shadow: 0 0 0 13px rgba(76, 197, 246, .018), 0 0 0 27px rgba(76, 197, 246, .012); pointer-events: none; }
+  body.ftx-ultra .ftx-launch-card:hover { transform: translateY(-3px) !important; border-color: rgba(89, 213, 248, .4) !important; box-shadow: 0 16px 34px rgba(0,0,0,.22), 0 0 22px rgba(57, 167, 226, .08) !important; }
+  body.ftx-ultra .ftx-launch-number { grid-column: 1 / -1; color: #58708e; font: 800 7px/1 ui-monospace, monospace; letter-spacing: .16em; }
+  body.ftx-ultra .ftx-launch-icon { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(94, 207, 245, .24); border-radius: 12px; background: linear-gradient(145deg, rgba(29, 149, 190, .19), rgba(86, 81, 175, .17)); color: #73e4fa; font-size: 15px; box-shadow: inset 0 1px 0 rgba(255,255,255,.04); }
+  body.ftx-ultra .ftx-launch-copy { display: block; min-width: 0; }
+  body.ftx-ultra .ftx-launch-copy b { display: block; overflow: hidden; color: #e1efff; font-size: 11px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+  body.ftx-ultra .ftx-launch-copy small { display: block; margin-top: 5px; color: #7188a5; font-size: 9px; line-height: 1.35; }
+  body.ftx-ultra .ftx-launch-arrow { color: #5d819e; font-size: 10px; transition: color .2s, transform .2s; }
+  body.ftx-ultra .ftx-launch-card:hover .ftx-launch-arrow { color: var(--ftx-cyan); transform: translate(2px,-2px); }
+
+  body.ftx-ultra .ftx-bottom-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, .75fr); gap: 13px; margin-top: 14px; }
+  body.ftx-ultra .ftx-flow-panel, body.ftx-ultra .ftx-tools-panel {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid rgba(104, 158, 202, .16);
+    border-radius: 15px;
+    background: linear-gradient(145deg, rgba(13, 25, 43, .84), rgba(8, 16, 30, .83));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025), 0 12px 28px rgba(0,0,0,.1);
+  }
+  body.ftx-ultra .ftx-panel-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+  body.ftx-ultra .ftx-panel-title h3 { margin: 0 !important; color: #e4f0ff !important; font-size: 13px !important; font-weight: 750 !important; }
+  body.ftx-ultra .ftx-panel-title > i { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid rgba(88, 191, 231, .19); border-radius: 9px; color: #69d7ef; background: rgba(35, 122, 158, .11); font-size: 12px; }
+  body.ftx-ultra .ftx-flow-steps { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+  body.ftx-ultra .ftx-flow-step { display: flex; flex: 1 1 0; flex-direction: column; align-items: flex-start; min-width: 0; }
+  body.ftx-ultra .ftx-flow-step > span { color: #55708d; font: 800 8px ui-monospace, monospace; }
+  body.ftx-ultra .ftx-flow-step > i { display: grid; place-items: center; width: 32px; height: 32px; margin: 7px 0; border: 1px solid rgba(95, 194, 235, .22); border-radius: 10px; background: rgba(33, 122, 160, .13); color: #76def2; font-size: 12px; }
+  body.ftx-ultra .ftx-flow-step b { color: #c9ddf2; font-size: 9px; }
+  body.ftx-ultra .ftx-flow-step small { margin-top: 4px; color: #687e99; font-size: 8px; white-space: nowrap; }
+  body.ftx-ultra .ftx-flow-connector { flex: 0 0 17px; height: 1px; margin-top: -13px; background: linear-gradient(90deg, rgba(72, 191, 233, .5), rgba(133, 118, 220, .4)); }
+  body.ftx-ultra .ftx-tool-link { display: flex !important; align-items: center !important; gap: 10px !important; width: 100% !important; min-height: 49px !important; margin: 0 !important; padding: 6px 0 !important; border: 0 !important; border-top: 1px solid rgba(115, 157, 194, .12) !important; border-radius: 0 !important; background: transparent !important; text-align: left !important; box-shadow: none !important; }
+  body.ftx-ultra .ftx-tool-link:first-of-type { border-top: 0 !important; }
+  body.ftx-ultra .ftx-tool-icon { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; border-radius: 9px; background: rgba(78, 113, 190, .15); color: #a5a0ff; font-size: 12px; }
+  body.ftx-ultra .ftx-tool-link > span:nth-child(2) { flex: 1; min-width: 0; }
+  body.ftx-ultra .ftx-tool-link b, body.ftx-ultra .ftx-tool-link small { display: block; }
+  body.ftx-ultra .ftx-tool-link b { color: #d4e4f5; font-size: 9px; }
+  body.ftx-ultra .ftx-tool-link small { margin-top: 3px; color: #6d829c; font-size: 8px; }
+  body.ftx-ultra .ftx-tool-link > i { color: #5e7d9e; font-size: 9px; }
+  body.ftx-ultra .ftx-tool-link:hover b, body.ftx-ultra .ftx-tool-link:hover > i { color: var(--ftx-cyan); }
+  body.ftx-ultra .ftx-home-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 17px; padding: 11px 2px 0; border-top: 1px solid rgba(103, 151, 191, .12); color: #526984; font: 800 7px/1.2 ui-monospace, monospace; letter-spacing: .12em; }
+
+  /* All original modules are retained, now presented as purpose-built work surfaces. */
+  body.ftx-ultra .vista { display: none !important; min-width: 0 !important; animation: ftxEnter .28s ease both; }
+  body.ftx-ultra .vista.activa { display: block !important; }
+  body.ftx-ultra .vista > .card,
+  body.ftx-ultra .vista .card {
+    position: relative;
+    min-width: 0;
+    padding: clamp(17px, 2.2vw, 25px) !important;
+    margin: 0 0 16px !important;
+    border: 1px solid rgba(107, 164, 207, .18) !important;
+    border-radius: 16px !important;
+    background:
+      linear-gradient(145deg, rgba(15, 27, 46, .96), rgba(9, 18, 33, .96)) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 15px 36px rgba(0,0,0,.16) !important;
+    backdrop-filter: blur(18px) !important;
+  }
+  body.ftx-ultra .vista .card h2,
+  body.ftx-ultra .vista .card h3 {
+    color: #cfeeff !important;
+    font-size: 16px !important;
+    font-weight: 750 !important;
+    letter-spacing: -.025em !important;
+  }
+  body.ftx-ultra .vista .card h2 i,
+  body.ftx-ultra .vista .card h3 i { color: #65dff4 !important; }
+  body.ftx-ultra .vista label { color: #90a6c0 !important; font-size: 11px !important; font-weight: 650 !important; }
+  body.ftx-ultra .vista input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  body.ftx-ultra .vista select,
+  body.ftx-ultra .vista textarea {
+    width: 100%;
+    min-height: 41px;
+    padding: 10px 12px !important;
+    border: 1px solid rgba(107, 165, 207, .22) !important;
+    border-radius: 9px !important;
+    background: rgba(4, 11, 22, .72) !important;
+    color: #e7f3ff !important;
+    box-shadow: inset 0 1px 5px rgba(0,0,0,.18) !important;
+    font-size: 12px !important;
+  }
+  body.ftx-ultra .vista textarea { min-height: 95px; }
+  body.ftx-ultra .vista input:focus,
+  body.ftx-ultra .vista select:focus,
+  body.ftx-ultra .vista textarea:focus {
+    outline: 0 !important;
+    border-color: rgba(83, 218, 248, .66) !important;
+    box-shadow: 0 0 0 3px rgba(69, 191, 234, .09), 0 0 20px rgba(48, 174, 221, .08) !important;
+  }
+  body.ftx-ultra .vista input::placeholder,
+  body.ftx-ultra .vista textarea::placeholder { color: #607791 !important; }
+  body.ftx-ultra .vista button,
+  body.ftx-ultra .invoice-modal button {
+    min-height: 35px;
+    padding: 8px 12px !important;
+    border: 1px solid rgba(108, 173, 216, .24) !important;
+    border-radius: 9px !important;
+    background: linear-gradient(130deg, rgba(33, 76, 113, .9), rgba(30, 44, 83, .94)) !important;
+    color: #dceeff !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 5px 15px rgba(0,0,0,.12) !important;
+  }
+  body.ftx-ultra .vista button:hover { border-color: rgba(91, 220, 249, .5) !important; filter: brightness(1.08); }
+  body.ftx-ultra .vista button.btn-primary,
+  body.ftx-ultra .vista .btn-primary {
+    border-color: rgba(94, 228, 255, .5) !important;
+    background: linear-gradient(100deg, #51d8f0, #578ef0 65%, #9676eb) !important;
+    color: #061321 !important;
+  }
+  body.ftx-ultra .vista button.btn-success,
+  body.ftx-ultra .vista .btn-success { border-color: rgba(95, 234, 190, .38) !important; background: linear-gradient(120deg, rgba(19, 124, 103, .82), rgba(17, 84, 94, .9)) !important; color: #c1ffec !important; }
+  body.ftx-ultra .vista button.btn-danger,
+  body.ftx-ultra .vista .btn-danger { border-color: rgba(236, 105, 133, .34) !important; background: linear-gradient(120deg, rgba(126, 47, 75, .78), rgba(78, 36, 64, .86)) !important; color: #ffe0e9 !important; }
+  body.ftx-ultra .vista .btn-group { display: flex; flex-wrap: wrap; gap: 9px; }
+  body.ftx-ultra .vista table {
+    width: 100%;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    overflow: hidden;
+    border: 1px solid rgba(105, 165, 209, .17) !important;
+    border-radius: 10px !important;
+    background: rgba(4, 11, 21, .48) !important;
+  }
+  body.ftx-ultra .vista th { padding: 11px 12px !important; background: rgba(30, 88, 127, .22) !important; color: #8ddff0 !important; border-color: rgba(105, 165, 209, .14) !important; font-size: 9px !important; letter-spacing: .08em; }
+  body.ftx-ultra .vista td { padding: 10px 12px !important; color: #c0d0e3 !important; border-color: rgba(105, 165, 209, .1) !important; font-size: 10px !important; }
+  body.ftx-ultra .vista tr:hover td { background: rgba(62, 157, 198, .07) !important; }
+  body.ftx-ultra .vista .grid2,
+  body.ftx-ultra .vista .grid3,
+  body.ftx-ultra .vista .grid4 { gap: 13px !important; }
+  body.ftx-ultra .vista .loyalty-card,
+  body.ftx-ultra .vista .ticket-recibo,
+  body.ftx-ultra #print-receipt { border-radius: 15px !important; }
+  body.ftx-ultra .vista .qr-container { border: 1px solid rgba(100, 194, 228, .2) !important; border-radius: 13px !important; background: rgba(6, 14, 27, .65) !important; }
+  body.ftx-ultra .invoice-modal { z-index: 99999 !important; }
+
+  /* Responsive overhaul */
+  @media (max-width: 1150px) {
+    body.ftx-ultra .app-container.ftx-shell { grid-template-columns: 258px minmax(0,1fr) !important; }
+    body.ftx-ultra .app-container > aside.sidebar.ftx-rail { width: 258px !important; min-width: 258px !important; max-width: 258px !important; padding-left: 13px !important; padding-right: 13px !important; }
+    body.ftx-ultra .ftx-hero { grid-template-columns: minmax(0,1.1fr) minmax(230px,.9fr); }
+    body.ftx-ultra .ftx-launch-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width: 900px) {
+    body.ftx-ultra { overflow: auto !important; }
+    body.ftx-ultra .app-container.ftx-shell {
+      display: grid !important;
+      grid-template-columns: minmax(0,1fr) !important;
+      grid-template-rows: auto minmax(0,1fr) !important;
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      overflow: hidden !important;
+    }
+    body.ftx-ultra .app-container > aside.sidebar.ftx-rail {
+      position: relative !important;
+      inset: auto !important;
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      grid-template-rows: auto auto auto auto !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      padding: 10px 15px 8px !important;
+      overflow: visible !important;
+      border: 0 !important;
+      border-bottom: 1px solid rgba(85, 180, 224, .22) !important;
+      box-shadow: 0 10px 35px rgba(0,0,0,.24) !important;
+    }
+    body.ftx-ultra .ftx-brand { min-height: 37px; margin: 0 0 8px; }
+    body.ftx-ultra .ftx-brand-mark { width: 34px; height: 34px; flex-basis: 34px; border-radius: 10px; }
+    html.phone-layout body.ftx-ultra .ftx-brand .ftx-brand-mark img { display: block !important; }
+    html.phone-layout body.ftx-ultra .ftx-brand .ftx-brand-copy h2 { display: block !important; }
+    body.ftx-ultra .ftx-brand-name { font-size: 14px !important; }
+    body.ftx-ultra .ftx-brand-caption { font-size: 7px; margin-top: 3px; }
+    body.ftx-ultra .ftx-sidebar-status,
+    body.ftx-ultra .ftx-nav-search,
+    body.ftx-ultra .ftx-nav-heading,
+    body.ftx-ultra .ftx-side-footer { display: none !important; }
+    body.ftx-ultra .ftx-rail ul {
+      display: flex !important;
+      flex: none !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      width: 100% !important;
+      height: 52px !important;
+      min-height: 52px !important;
+      padding: 0 0 2px !important;
+      gap: 6px !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      scrollbar-width: none !important;
+    }
+    body.ftx-ultra .ftx-rail ul::-webkit-scrollbar { display: none !important; }
+    body.ftx-ultra .ftx-rail li.ftx-nav-section { display: none !important; }
+    body.ftx-ultra .ftx-rail li.ftx-nav-item {
+      display: flex !important;
+      flex: 0 0 auto !important;
+      width: auto !important;
+      min-width: 95px !important;
+      min-height: 41px !important;
+      height: 41px !important;
+      padding: 4px 9px !important;
+      gap: 7px !important;
+      border-radius: 10px !important;
+      font-size: 9px !important;
+    }
+    body.ftx-ultra .ftx-rail li.ftx-nav-item > i { width: 26px !important; height: 26px !important; border-radius: 7px !important; font-size: 11px !important; }
+    body.ftx-ultra .ftx-nav-arrow { display: none !important; }
+    body.ftx-ultra main.contenido.ftx-workspace { height: 100% !important; max-height: none !important; min-height: 0 !important; padding: 20px 18px 30px !important; }
+    body.ftx-ultra .ftx-topbar { min-height: 74px !important; margin-bottom: 19px !important; padding-bottom: 15px !important; }
+    body.ftx-ultra .ftx-clock-block { display: none; }
+  }
+  @media (max-width: 620px) {
+    body.ftx-ultra .ftx-online-status { display: none; }
+    body.ftx-ultra .ftx-topbar-tools { gap: 7px; }
+    body.ftx-ultra .ftx-top-action { min-height: 34px !important; padding: 0 9px !important; font-size: 9px !important; }
+    body.ftx-ultra .ftx-hero { display: block; min-height: 0; border-radius: 17px; }
+    body.ftx-ultra .ftx-hero-copy { padding: 24px 19px 20px; }
+    body.ftx-ultra .ftx-hero-chip { margin-bottom: 18px; font-size: 7px; }
+    body.ftx-ultra .ftx-hero h2 { font-size: 39px !important; }
+    body.ftx-ultra .ftx-hero-copy > p { max-width: 90%; font-size: 11px; }
+    body.ftx-ultra .ftx-hero-art { position: absolute; top: 6px; right: -62px; width: 190px; height: 190px; min-height: 0; opacity: .32; pointer-events: none; }
+    body.ftx-ultra .ftx-orbit-a { width: 170px; height: 96px; }
+    body.ftx-ultra .ftx-orbit-b { width: 140px; height: 140px; }
+    body.ftx-ultra .ftx-orbit-c { width: 205px; height: 205px; }
+    body.ftx-ultra .ftx-orbit-core { width: 82px; height: 82px; border-radius: 22px; }
+    body.ftx-ultra .ftx-core-inner i { font-size: 19px; }
+    body.ftx-ultra .ftx-core-inner b { font-size: 12px; }
+    body.ftx-ultra .ftx-core-inner small { font-size: 5px; }
+    body.ftx-ultra .ftx-orbit-node { width: 23px; height: 23px; border-radius: 7px; font-size: 9px; }
+    body.ftx-ultra .ftx-art-caption { display: none; }
+    body.ftx-ultra .ftx-hero-footline { gap: 9px; margin-top: 18px; font-size: 6px; }
+    body.ftx-ultra .ftx-hero-footline span + span { padding-left: 8px; }
+    body.ftx-ultra .ftx-launch-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+    body.ftx-ultra .ftx-launch-card { grid-template-columns: 35px minmax(0,1fr) 12px !important; gap: 6px !important; min-height: 93px !important; padding: 11px !important; }
+    body.ftx-ultra .ftx-launch-icon { width: 33px; height: 33px; border-radius: 9px; font-size: 12px; }
+    body.ftx-ultra .ftx-launch-copy b { font-size: 9px; }
+    body.ftx-ultra .ftx-launch-copy small { font-size: 8px; }
+    body.ftx-ultra .ftx-bottom-grid { grid-template-columns: 1fr; }
+    body.ftx-ultra .ftx-flow-steps { gap: 2px; }
+    body.ftx-ultra .ftx-flow-step small { white-space: normal; }
+    body.ftx-ultra .ftx-flow-connector { flex-basis: 8px; }
+    body.ftx-ultra .ftx-home-footer { flex-wrap: wrap; font-size: 6px; }
+    body.ftx-ultra .ftx-home-section-head h2 { font-size: 17px !important; }
+    body.ftx-ultra main.contenido.ftx-workspace { padding: 16px 12px 25px !important; }
+    body.ftx-ultra .ftx-topbar h1 { font-size: 20px !important; }
+    body.ftx-ultra .ftx-page-subtitle { max-width: 230px; font-size: 9px !important; }
+    body.ftx-ultra .vista .card { padding: 14px !important; border-radius: 13px !important; }
+    body.ftx-ultra .vista .grid2,
+    body.ftx-ultra .vista .grid3,
+    body.ftx-ultra .vista .grid4 { grid-template-columns: 1fr !important; }
+    body.ftx-ultra .vista .btn-group button { flex: 1 1 100%; }
+    body.ftx-ultra .ftx-flow-panel, body.ftx-ultra .ftx-tools-panel { padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.ftx-ultra *, body.ftx-ultra *::before, body.ftx-ultra *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+}
+
+
+/* v8 — operational workflow and data protection */
+.ftx-truth-note,.ftx-inline-note,.ftx-data-warning{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid rgba(91,190,255,.28);border-radius:14px;background:rgba(42,133,206,.09);color:var(--text-muted);margin:12px 0 18px}
+.ftx-truth-note>i,.ftx-inline-note>i,.ftx-data-warning>i{color:#60d9ff;font-size:18px;flex:0 0 auto;margin-top:2px}
+.ftx-truth-note strong,.ftx-data-warning strong{display:block;color:#eef7ff;margin-bottom:4px}
+.ftx-truth-note span,.ftx-data-warning p{display:block;margin:0;font-size:13px;line-height:1.55}
+.ftx-inline-note{font-size:13px;line-height:1.5}
+.ftx-status-select{min-width:178px;max-width:220px;padding:8px 10px;border:1px solid rgba(91,190,255,.35);border-radius:10px;background:#0c1830;color:#e8f5ff;font:inherit}
+.ftx-photo-download{margin-top:8px;width:100%}
+.ftx-data-intro{display:flex;align-items:center;gap:18px;background:linear-gradient(120deg,rgba(25,56,95,.9),rgba(14,24,48,.92));border:1px solid rgba(84,220,255,.3)}
+.ftx-data-intro h2{margin:4px 0 5px}.ftx-data-intro p{margin:0;color:var(--text-muted)}
+.ftx-data-intro-icon,.ftx-data-card-icon{width:54px;height:54px;display:grid;place-items:center;flex:0 0 auto;border-radius:16px;background:rgba(56,211,255,.11);border:1px solid rgba(56,211,255,.32);color:#62e4ff;font-size:22px;box-shadow:0 0 26px rgba(56,211,255,.08)}
+.ftx-data-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}
+.ftx-data-stat{padding:17px 18px;border:1px solid rgba(111,174,235,.2);border-radius:16px;background:linear-gradient(145deg,rgba(21,39,68,.94),rgba(10,20,39,.96));box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.ftx-data-stat span,.ftx-data-stat small{display:block;color:var(--text-muted);font-size:12px}.ftx-data-stat strong{display:block;font-size:28px;margin:7px 0;color:#eaf7ff}.ftx-data-stat small{opacity:.75}
+.ftx-data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ftx-data-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:240px}
+.ftx-data-card h3{margin:0;color:#f0f8ff}.ftx-data-card p{color:var(--text-muted);font-size:13px;line-height:1.6;margin:0 0 auto}
+.ftx-data-card button{margin-top:8px}.ftx-data-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ftx-data-warning{border-color:rgba(255,190,90,.28);background:rgba(230,155,52,.08)}.ftx-data-warning>i{color:#ffc66c}
+.ftx-live-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:20px 0 27px}
+.ftx-live-kpis article{display:flex;align-items:center;gap:13px;padding:16px;border:1px solid rgba(77,190,255,.2);border-radius:15px;background:linear-gradient(130deg,rgba(18,39,68,.92),rgba(8,19,39,.94));box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.ftx-kpi-icon{width:40px;height:40px;display:grid;place-items:center;flex:0 0 auto;border-radius:12px;background:rgba(57,216,255,.11);color:#68e0ff;border:1px solid rgba(57,216,255,.25)}
+.ftx-live-kpis small{display:block;color:var(--text-muted);font-size:10px;letter-spacing:.1em}.ftx-live-kpis strong{display:block;color:#f2f9ff;font-size:23px;margin-top:4px}
+@media(max-width:900px){.ftx-data-stats,.ftx-live-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ftx-data-grid{grid-template-columns:1fr}.ftx-data-intro{align-items:flex-start}.ftx-data-stats,.ftx-live-kpis{grid-template-columns:1fr 1fr;gap:8px}.ftx-data-stat{padding:13px}.ftx-data-stat strong{font-size:23px}.ftx-live-kpis article{padding:12px;gap:9px}.ftx-live-kpis strong{font-size:19px}.ftx-status-select{min-width:150px}}
+
+
+/* FACHA TECHNOLOGY — DUAL AI DIAGNOSTIC WORKSPACE v9 */
+.ftx-ai-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;margin:0 0 22px;padding:28px 30px;border:1px solid rgba(77,220,255,.3);border-radius:20px;background:radial-gradient(circle at 84% 20%,rgba(32,165,220,.22),transparent 34%),radial-gradient(circle at 72% 100%,rgba(131,78,255,.18),transparent 32%),linear-gradient(135deg,rgba(8,25,46,.98),rgba(12,19,42,.96));box-shadow:0 18px 48px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.06)}
+.ftx-ai-hero:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(105,214,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(105,214,255,.2) 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(90deg,#000,transparent 90%)}
+.ftx-ai-hero-copy{position:relative;z-index:1;max-width:760px}.ftx-ai-kicker{display:inline-flex;align-items:center;gap:8px;color:#62e5ff;font:700 10px/1.4 'Segoe UI',sans-serif;letter-spacing:.17em;text-transform:uppercase}.ftx-ai-hero h2{margin:10px 0 8px;color:#f1f8ff;font-size:clamp(23px,3vw,34px);letter-spacing:-.035em}.ftx-ai-hero p{max-width:690px;margin:0;color:#b8c9dc;font-size:14px;line-height:1.65}.ftx-ai-engine-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.ftx-ai-engine-pills span{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid rgba(86,220,255,.28);border-radius:999px;background:rgba(24,93,126,.18);color:#d5f8ff;font-size:10px;font-weight:800;letter-spacing:.08em}.ftx-ai-engine-pills span+span{border-color:rgba(172,133,255,.3);background:rgba(98,66,150,.17);color:#eadfff}
+.ftx-ai-orbit{position:relative;z-index:1;display:grid;place-items:center;flex:none;width:148px;height:148px;border:1px solid rgba(77,221,255,.38);border-radius:50%;background:radial-gradient(circle,rgba(32,195,255,.15),rgba(21,52,82,.3) 55%,transparent 57%);box-shadow:0 0 35px rgba(33,196,255,.16),inset 0 0 28px rgba(75,201,255,.1)}.ftx-ai-orbit:before,.ftx-ai-orbit:after{content:"";position:absolute;border:1px dashed rgba(119,210,255,.32);border-radius:50%}.ftx-ai-orbit:before{inset:10px}.ftx-ai-orbit:after{inset:24px;border-style:solid;border-color:rgba(155,123,255,.25)}.ftx-ai-orbit span,.ftx-ai-orbit b{position:absolute;z-index:1;display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(88,225,255,.6);border-radius:13px;background:#0d2944;color:#73eaff;font-size:19px;font-weight:900;box-shadow:0 0 19px rgba(55,201,255,.25)}.ftx-ai-orbit span{top:16px;left:15px}.ftx-ai-orbit b{right:12px;bottom:15px;border-color:rgba(173,139,255,.55);color:#c9b2ff;box-shadow:0 0 19px rgba(151,102,255,.23);font-size:13px}.ftx-ai-orbit i{position:absolute;width:72px;height:2px;background:linear-gradient(90deg,#5beaff,#aa82ff);box-shadow:0 0 12px #52dbff;transform:rotate(42deg)}
+.ftx-ai-input-card,.ftx-ai-results-card{border:1px solid rgba(79,203,255,.2)!important;background:linear-gradient(145deg,rgba(12,25,45,.97),rgba(11,19,36,.97))!important;box-shadow:0 15px 38px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035)}.ftx-ai-section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}.ftx-ai-section-heading h2{margin:6px 0 0;color:#edf7ff;font-size:19px}.ftx-ai-required,.ftx-ai-live-tag{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(67,216,255,.22);border-radius:999px;background:rgba(34,153,190,.1);color:#82eaff;font-size:9px;font-weight:800;letter-spacing:.1em;white-space:nowrap}.ftx-ai-live-tag i{width:7px;height:7px;border-radius:50%;background:#45edbb;box-shadow:0 0 10px #45edbb}.ftx-ai-form-grid>div{min-width:0}.ftx-ai-wide{grid-column:1/-1}.ftx-ai-input-card label{display:block;margin:0 0 8px;color:#b9cce0;font-size:12px;font-weight:700}.ftx-ai-input-card input,.ftx-ai-input-card select,.ftx-ai-input-card textarea{width:100%;border:1px solid rgba(96,167,207,.28)!important;border-radius:10px!important;background:rgba(5,15,29,.82)!important;color:#f0f7ff!important;box-shadow:inset 0 1px 6px rgba(0,0,0,.22);outline:none}.ftx-ai-input-card input:focus,.ftx-ai-input-card select:focus,.ftx-ai-input-card textarea:focus{border-color:#53dcff!important;box-shadow:0 0 0 3px rgba(57,204,255,.1),0 0 18px rgba(57,204,255,.08)}.ftx-ai-input-card textarea{resize:vertical;min-height:90px;padding:12px}.ftx-ai-input-card input,.ftx-ai-input-card select{min-height:43px;padding:9px 12px}.ftx-ai-consent{display:flex;align-items:flex-start;gap:10px;margin-top:17px;padding:11px 13px;border:1px solid rgba(236,190,92,.2);border-radius:10px;background:rgba(190,135,37,.07);color:#c9d1dc;font-size:11px;line-height:1.55}.ftx-ai-consent i{margin-top:2px;color:#f0c56d}.ftx-ai-run-row{margin-top:18px}.ftx-ai-run{min-height:46px;padding:0 20px!important;border:1px solid rgba(117,232,255,.55)!important;background:linear-gradient(100deg,#087fba,#4361cf 55%,#6844b5)!important;box-shadow:0 0 22px rgba(48,180,255,.18),inset 0 1px rgba(255,255,255,.25)!important;letter-spacing:.02em}.ftx-ai-run:hover:not(:disabled){filter:brightness(1.14);transform:translateY(-1px)}.ftx-ai-run:disabled{opacity:.72;cursor:wait}.ftx-ai-run.is-loading i{animation:ftx-ai-spin 1.2s linear infinite}@keyframes ftx-ai-spin{to{transform:rotate(360deg)}}
+.ftx-ai-status{margin-top:14px;padding:12px 14px;border:1px solid rgba(74,197,255,.24);border-radius:10px;background:rgba(31,126,177,.09);color:#bcefff;font-size:12px;line-height:1.55}.ftx-ai-status[data-state="busy"]:before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:50%;background:#54e5ff;box-shadow:0 0 11px #54e5ff;animation:ftx-ai-pulse 1s infinite alternate}@keyframes ftx-ai-pulse{to{opacity:.25;transform:scale(.7)}}.ftx-ai-status[data-state="success"]{border-color:rgba(51,223,174,.28);background:rgba(26,162,122,.09);color:#a8f4dc}.ftx-ai-status[data-state="warning"]{border-color:rgba(245,190,85,.3);background:rgba(190,135,37,.09);color:#ffe0a1}.ftx-ai-status[data-state="error"]{border-color:rgba(255,108,129,.3);background:rgba(190,55,80,.09);color:#ffbdc8}
+.ftx-ai-results{display:grid;gap:16px}.ftx-ai-engine{min-width:0;padding:18px;border:1px solid rgba(80,208,255,.25);border-radius:15px;background:linear-gradient(145deg,rgba(8,37,58,.6),rgba(7,17,33,.78));box-shadow:inset 0 1px rgba(255,255,255,.035)}.ftx-ai-openai{border-color:rgba(169,132,255,.33);background:linear-gradient(145deg,rgba(40,27,73,.35),rgba(7,17,33,.82))}.ftx-ai-engine-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}.ftx-ai-engine-mark{display:grid;place-items:center;flex:none;width:40px;height:40px;border:1px solid rgba(68,219,255,.4);border-radius:12px;background:rgba(30,160,201,.15);color:#72eaff;font-size:17px;font-weight:900}.ftx-ai-openai .ftx-ai-engine-mark{border-color:rgba(177,144,255,.45);background:rgba(137,96,226,.15);color:#d7c4ff;font-size:12px}.ftx-ai-engine-head h3{margin:0;color:#eaf8ff;font-size:16px}.ftx-ai-engine-head p{margin:3px 0 0;color:#95abc2;font-size:11px}.ftx-ai-output{color:#d3deec;font-size:13px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}.ftx-ai-sources{margin-top:16px;padding-top:12px;border-top:1px solid rgba(135,184,215,.15)}.ftx-ai-sources h4{margin:0 0 8px;color:#80e8ff;font-size:11px;letter-spacing:.05em}.ftx-ai-sources ul{display:grid;gap:6px;margin:0;padding-left:18px}.ftx-ai-sources li{color:#7798b6;font-size:11px}.ftx-ai-sources a{color:#9bdfff;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}.ftx-ai-openai .ftx-ai-sources h4,.ftx-ai-openai .ftx-ai-sources a{color:#c4aaff}.ftx-ai-queries{margin-top:12px;color:#a6bed4;font-size:10px;line-height:1.55}.ftx-ai-queries b{color:#68dfff}.ftx-ai-final-notice{padding:14px 16px;border:1px solid rgba(60,221,174,.25);border-radius:12px;background:rgba(35,160,119,.08);color:#c5f4e5}.ftx-ai-final-notice strong{display:block;margin-bottom:5px;color:#7ce9c2;font-size:12px}.ftx-ai-final-notice p{margin:0;font-size:11px;line-height:1.55}.ftx-ai-final-notice.is-warning{border-color:rgba(246,185,76,.26);background:rgba(166,117,36,.08);color:#f7dfb2}.ftx-ai-final-notice.is-warning strong{color:#ffd17c}
+@media(max-width:760px){.ftx-ai-hero{padding:22px 18px}.ftx-ai-orbit{width:92px;height:92px;opacity:.75}.ftx-ai-orbit span,.ftx-ai-orbit b{width:32px;height:32px;border-radius:10px;font-size:14px}.ftx-ai-orbit span{top:8px;left:8px}.ftx-ai-orbit b{right:6px;bottom:7px;font-size:10px}.ftx-ai-orbit i{width:48px}.ftx-ai-section-heading{align-items:flex-start;flex-direction:column}.ftx-ai-required,.ftx-ai-live-tag{white-space:normal}.ftx-ai-form-grid .ftx-ai-wide{grid-column:auto}.ftx-ai-engine{padding:14px}.ftx-ai-run{width:100%;white-space:normal;line-height:1.4;padding:10px 14px!important}}
+
+
+/* v10: private AI access + retry/export controls */
+.ftx-ai-input-card input[type="password"]{width:100%;min-height:43px;padding:10px 12px;border:1px solid rgba(96,167,207,.3);border-radius:10px;background:rgba(5,15,29,.86);color:#f0f7ff;outline:none}
+.ftx-ai-input-card input[type="password"]:focus{border-color:#53dcff;box-shadow:0 0 0 3px rgba(57,204,255,.1)}
+.ftx-ai-retry-row,.ftx-ai-report-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.ftx-ai-retry-hint{margin:0;color:#9db4ca;font-size:11px;line-height:1.5}
+.ftx-ai-retry-row button:disabled{opacity:.6;cursor:wait}
