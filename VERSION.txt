@@ -1,0 +1,2 @@
+FACHA TECHNOLOGY ULTRA v12.0 — CHATGPT ONLY
+Actualización: respaldo manual completo en Netlify Blobs, selector de color de ticket y lector QR con alternativa manual.

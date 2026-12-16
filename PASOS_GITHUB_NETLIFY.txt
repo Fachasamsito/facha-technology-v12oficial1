@@ -1,0 +1,44 @@
+FACHA TECHNOLOGY ULTRA v11.0 — PASOS PARA SUBIR LA EDICIÓN CHATGPT
+
+ANTES DE EMPEZAR
+- Este ZIP es la edición independiente ChatGPT-only v11.0.
+- No sobrescribe ni borra el repositorio anterior de Gemini v10.2. Conserva ese repositorio para volver a conectarlo cuando quieras.
+- Nombre recomendado del nuevo repositorio: facha-technology-v11-chatgpt (Private).
+
+1. DESCARGA Y EXTRAE
+- Descarga el ZIP y en Windows elige Extraer todo.
+- Abre la carpeta extraída.
+
+2. SUBE A GITHUB
+- Crea el repositorio facha-technology-v11-chatgpt, privado, con README desmarcado.
+- En GitHub usa Add file > Upload files.
+- Arrastra TODO el contenido de la carpeta extraída a la raíz del repositorio; no subas el ZIP como un único archivo y no crees una carpeta exterior adicional.
+- Debes ver en la raíz: public, netlify, netlify.toml, package.json, README.md y los archivos de documentación.
+- Confirma con Commit changes en la rama main.
+
+3. CONECTA NETLIFY
+- En el mismo sitio de Netlify entra en Project configuration > Developer settings > Continuous deployment > Repository.
+- Usa Manage repository / Link to a different repository y selecciona el nuevo repositorio facha-technology-v11-chatgpt.
+- Conserva el sitio Netlify actual si deseas conservar su URL. No pulses Delete site.
+
+4. AJUSTES DE BUILD
+- Branch to deploy: main
+- Base directory: vacío
+- Build command: vacío
+- Publish directory: public
+- Functions directory: netlify/functions
+
+5. VARIABLES DE ENTORNO
+- OPENAI_API_KEY (disponible para Functions)
+- FTX_AI_ACCESS_CODE (disponible para Functions)
+- OPENAI_MODEL (opcional; predeterminado gpt-6.2-sol)
+- No se requiere GEMINI_API_KEY para v11.0. Si vas a volver a la v10.2 Gemini, puedes dejarla guardada en el mismo sitio Netlify; esta edición no la utiliza.
+- No pongas secretos en GitHub ni en el ZIP.
+
+6. PUBLICA Y PRUEBA
+- Espera a que Netlify muestre Published.
+- Abre /.netlify/functions/gpt-diagnostic. Debe mostrar status online si ambas variables obligatorias están configuradas. Esto solo comprueba la ruta y presencia de variables.
+- Después abre el portal y ejecuta una prueba real con el formulario. La respuesta real confirma el estado de la clave, facturación, modelo y web_search.
+
+COSTOS
+OpenAI API se factura por separado de una suscripción ChatGPT. Consulta la plataforma de uso y facturación antes de hacer pruebas repetidas. La herramienta web_search puede generar cargos aplicables.

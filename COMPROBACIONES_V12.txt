@@ -1,0 +1,28 @@
+FACHA TECHNOLOGY ULTRA v12 — INFORME DE COMPROBACIONES
+
+Cambios incluidos:
+- Diagnóstico GPT único (se conserva gpt-diagnostic.mjs; no hay llamada Gemini en el HTML ejecutable).
+- Función cloud-backup.mjs con Netlify Blobs, autorización por FTX_AI_ACCESS_CODE, validación de formato/tamaño, protección de origen y respuestas no-cache.
+- Botones de subir/restaurar respaldo desde Centro de Datos. La sincronización es manual y restaura los datos locales incluidos.
+- Selector de color de ticket persistente en el navegador.
+- Lector QR: validación de HTTPS/biblioteca, mensajes de error y lectura manual alternativa.
+
+Pruebas ejecutadas en este entorno:
+- node --check: ftx-admin.js, ftx-ai.js, ftx-ultra.js, gpt-diagnostic.mjs, loyalty.mjs y cloud-backup.mjs: OK.
+- Análisis de los 13 bloques JavaScript inline del index.html: OK.
+- Identificadores HTML duplicados: ninguno detectado.
+- Referencias Gemini en HTML ejecutable: 0.
+- Revisión de rutas de funciones y configuración publish=public / functions=netlify/functions: OK.
+
+Pruebas que requieren la cuenta del propietario y no se pueden afirmar como realizadas:
+- Publicación real en Netlify y disponibilidad de Netlify Blobs en el sitio.
+- Solicitud real a OpenAI (requiere OPENAI_API_KEY, facturación, permisos de modelo y herramienta).
+- Permisos de cámara y lectura física de un QR en el teléfono/PC del usuario.
+- Subida y restauración real de datos en el sitio publicado.
+
+IMPORTANTE:
+- La API de OpenAI se cobra por separado de ChatGPT.
+- FTX_AI_ACCESS_CODE es el código privado compartido para diagnóstico, lealtad y respaldo.
+- El respaldo cloud es manual; no es sincronización automática multiusuario en tiempo real.
+- La restauración reemplaza los datos locales; descargar un JSON antes de restaurar.
+- Los datos guardados en el navegador anterior no se suben solos: abre la versión publicada en ese mismo navegador y pulsa “Subir respaldo a la nube”.

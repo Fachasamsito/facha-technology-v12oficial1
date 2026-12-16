@@ -1,0 +1,43 @@
+FACHA TECHNOLOGY ULTRA v11.0 — AUDITORÍA ESTÁTICA
+Fecha: 13 de diciembre de 2026
+
+CAMBIOS REALIZADOS
+1. Se reemplazó el flujo secuencial Gemini + GPT por una sola función OpenAI GPT: netlify/functions/gpt-diagnostic.mjs.
+2. Se eliminó netlify/functions/gemini-diagnostic.mjs de esta edición.
+3. Se eliminó netlify/functions/gpt-verify.mjs de esta edición.
+4. Se reescribió public/ftx-ai.js para enviar una solicitud POST única a gpt-diagnostic y mostrar un informe GPT.
+5. Se actualizó public/index.html, títulos, navegación, aviso de privacidad, metadatos y referencias de caché para ChatGPT-only.
+6. Se actualizó public/ftx-ultra.js, public/sw.js y public/manifest.webmanifest a v11.0.
+7. Se conserva netlify/functions/loyalty.mjs y el resto de módulos de taller, impresión, tickets, recibos, QR, administración y respaldos.
+8. El .env.example ya no contiene GEMINI_API_KEY ni GEMINI_MODEL. Esta edición no llama a Gemini.
+
+INTEGRACIÓN OPENAI
+- Responses API: https://api.openai.com/v1/responses
+- Herramienta: web_search
+- tool_choice: required para exigir que la llamada use búsqueda web.
+- store: false
+- Modelo por defecto: gpt-6.2-sol; puede cambiarse con OPENAI_MODEL a un modelo al que el proyecto tenga acceso.
+- La función ofrece GET de salud que informa si existen OPENAI_API_KEY y FTX_AI_ACCESS_CODE sin revelar sus valores. POST ejecuta el diagnóstico real.
+
+COMPROBACIONES LOCALES
+- node --check en los archivos .js y .mjs.
+- Se validaron los 13 bloques de JavaScript inline del HTML.
+- Se revisaron identificadores HTML duplicados.
+- Se revisaron las referencias del frontend: endpoint gpt-diagnostic; no queda llamada a gemini-diagnostic en el frontend.
+- Se conserva la configuración netlify.toml: publish=public, functions directory=netlify/functions.
+- Se ejecutó prueba simulada (mock) de GET health y POST de diagnóstico; no se usó ninguna clave real.
+
+NO COMPROBADO
+- No se realizó una solicitud real a OpenAI, porque no se recibió ni se necesita la clave del propietario para construir el proyecto.
+- No se publicó esta copia en la cuenta Netlify del usuario.
+- Deben verificarse en Netlify la presencia de variables, saldo de API, acceso al modelo y disponibilidad de web_search.
+- El limitador de solicitudes en memoria es por instancia y no global/distribuido.
+
+SEGURIDAD Y LIMITACIONES
+- No contiene claves API reales.
+- La función valida FTX_AI_ACCESS_CODE en el servidor y compara en tiempo constante.
+- Respuestas con cache-control no-store.
+- El navegador no recibe la clave API de OpenAI.
+- El código compartido limita el uso pero no es un sistema de identidad individual.
+- El diagnóstico es documental y no sustituye inspección física ni pruebas de banco.
+- API de OpenAI se factura por separado de ChatGPT; consulta el uso y facturación antes de uso frecuente.

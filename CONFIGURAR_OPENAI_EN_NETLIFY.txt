@@ -1,0 +1,39 @@
+FACHA TECHNOLOGY v11.0 — ACTIVAR CHATGPT / OPENAI GPT
+
+Esta edición utiliza únicamente OpenAI GPT mediante Responses API y la herramienta web_search. No utiliza la API de Gemini.
+
+1) Crea/consulta una clave secreta de API en https://platform.openai.com/api-keys
+2) En Netlify abre Project configuration > Environment variables.
+3) Agrega OPENAI_API_KEY con la clave de OpenAI, disponible para Functions.
+4) Agrega FTX_AI_ACCESS_CODE con un código privado fuerte para el personal, disponible para Functions.
+5) Opcional: agrega OPENAI_MODEL=gpt-6.2-sol. Si el proyecto tiene acceso y deseas un modelo más avanzado, puedes configurar gpt-6.3-astra.
+6) Guarda los cambios y vuelve a desplegar para que las funciones reciban las variables nuevas.
+
+CONFIGURACIÓN DE PUBLICACIÓN
+- Branch: main
+- Base directory: vacío
+- Build command: vacío
+- Publish directory: public
+- Functions directory: netlify/functions
+
+PRUEBAS
+- GET /.netlify/functions/gpt-diagnostic muestra el estado de la función y presencia/ausencia de variables sin revelar sus valores.
+- La prueba real se hace desde el formulario Diagnóstico IA (POST).
+- GET /.netlify/functions/loyalty necesita el código de acceso en el header X-FTX-Access-Code; el formulario de Lealtad lo solicita/recupera en sessionStorage.
+
+SEGURIDAD Y COSTOS
+- No pongas OPENAI_API_KEY ni el código privado en index.html, JavaScript público, GitHub ni archivos .env subidos.
+- OpenAI API se factura separadamente de una suscripción ChatGPT. Consulta el panel de uso y facturación antes de habilitar uso frecuente.
+- El endpoint requiere código privado y limita solicitudes por IP de mejor esfuerzo. Este limitador en memoria no es global entre instancias.
+- No incluyas información sensible de clientes en el diagnóstico.
+- La IA no verifica físicamente equipos ni sustituye mediciones de banco.
+
+EDICIÓN GEMINI
+La anterior versión v10.2 Gemini + GPT se mantiene en un repositorio independiente y no se modifica con esta edición v11.0.
+
+RESPALDO EN LA NUBE
+- La nueva función cloud-backup usa Netlify Blobs; no requiere otra cuenta ni una API key adicional.
+- En Netlify, confirma que FTX_AI_ACCESS_CODE esté disponible para Functions.
+- Publica el sitio. En Centro de Datos, pulsa “Subir respaldo a la nube”.
+- En otro navegador/equipo, abre el portal, pulsa “Restaurar desde la nube” e introduce el mismo código privado cuando se solicite.
+- La sincronización es manual; vuelve a subir el respaldo después de cambios importantes. Conserva una copia JSON descargada.
